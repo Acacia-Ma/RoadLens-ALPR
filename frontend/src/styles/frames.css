@@ -1,0 +1,174 @@
+.viewer.video {
+  container-type: inline-size;
+}
+.frame-transport {
+  gap: 2px;
+  flex-shrink: 0;
+}
+.frame-index {
+  font-size: 11px;
+  font-family: inherit;
+  min-width: 61px;
+  text-align: center;
+  white-space: nowrap;
+}
+.frame-transport .icon {
+  width: 29px;
+  height: 29px;
+}
+.frame-transport select {
+  margin: 0 9px 0 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 12px var(--mono);
+  background-color: #2a323c;
+  color: #edf1f5;
+  border: 0;
+  color-scheme: dark;
+}
+.frame-transport .frame-take {
+  gap: 6px;
+  font:
+    500 12px 'Microsoft YaHei',
+    'RoadLens CJK',
+    sans-serif;
+  padding: 6px 8px;
+  color: #edf1f5;
+  border-radius: 6px;
+}
+.frame-transport .frame-take:hover:not(:disabled) {
+  color: #adc5ff;
+  background: #333c49;
+}
+.frame-transport .frame-take svg {
+  width: 15px;
+  height: 15px;
+}
+.metadata:has(.frame-parent) {
+  row-gap: 2px;
+}
+@media (max-width: 540px) {
+  .metadata:has(.frame-parent) span:nth-child(2) {
+    display: none;
+  }
+  .metadata:has(.frame-parent) .frame-parent {
+    font-size: 11px;
+  }
+  .file-heading .metadata {
+    row-gap: 2px;
+  }
+}
+.frame-parent.link {
+  font-size: 12px;
+  gap: 4px;
+}
+.dialog.frame-dialog {
+  width: min(94vw, 690px);
+  max-height: 94dvh;
+}
+.extracted {
+  height: clamp(170px, 41dvh, 410px);
+  position: relative;
+  background: #11161e;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.extracted img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.extracted small {
+  color: #fff;
+  position: relative;
+}
+.extracted span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #10151cc9;
+  color: white;
+  font: 12px var(--mono);
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+.frame-choice label,
+.frame-options label {
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.frame-choice {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.frame-choice input[type='number'] {
+  padding: 6px;
+  width: 85px;
+}
+.frame-choice > input[type='range'] {
+  min-width: 86px;
+  width: 100px;
+  flex: 1;
+  margin-inline: 8px;
+}
+.frame-options {
+  justify-content: space-between;
+  background: var(--soft);
+  padding: 12px 15px;
+  border-radius: 9px;
+  flex-wrap: wrap;
+}
+.frame-options label:first-child {
+  flex: 1;
+}
+.frame-options input[type='range'] {
+  max-width: 200px;
+  min-width: 60px;
+  flex: 1;
+}
+.frame-options strong {
+  color: var(--primary-text);
+}
+@container (max-width:610px) {
+  .viewer .transport {
+    flex-wrap: wrap;
+    gap: 5px 10px;
+  }
+  .frame-transport {
+    width: 100%;
+    justify-content: center;
+  }
+  .frame-transport select {
+    margin-left: auto;
+  }
+}
+@media (max-width: 560px) {
+  .frame-choice {
+    justify-content: space-between;
+  }
+  .frame-choice > input[type='range'] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .frame-options label:first-child {
+    flex-basis: 100%;
+  }
+  .frame-options input[type='range'] {
+    max-width: none;
+  }
+  .extracted {
+    height: clamp(160px, 29dvh, 290px);
+  }
+  .dialog.frame-dialog .button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+}

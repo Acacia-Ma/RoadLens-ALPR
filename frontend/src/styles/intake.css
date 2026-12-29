@@ -1,0 +1,245 @@
+.dialog.intake-dialog {
+  width: min(94%, 592px);
+}
+.intake-dialog .dialog-content {
+  padding-bottom: 0;
+}
+.intake-dialog .dialog-content > footer:last-child {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+  padding: 14px 0;
+  z-index: 1;
+}
+.intake-actions,
+.intake-auto,
+.intake-when {
+  flex-wrap: wrap;
+}
+.intake-actions .link,
+.intake-auto {
+  font-size: 13px;
+}
+.intake-list {
+  max-height: 31dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 55px;
+  flex-shrink: 0;
+}
+.intake-item {
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0;
+}
+.intake-item > .row {
+  gap: 8px;
+}
+.intake-item .intake-name {
+  flex: 1;
+  min-width: 0;
+}
+.intake-item .tag {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.intake-item .caution {
+  overflow-wrap: anywhere;
+  margin: 3px 0 7px;
+}
+.intake-dupes {
+  background: var(--cream);
+  padding: 9px 12px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.intake-dupes small {
+  color: var(--warning);
+}
+.intake-dupes .link {
+  font-size: 12px;
+}
+.intake-when {
+  margin: 2px 0 6px 26px;
+}
+.intake-when button {
+  font-size: 12px;
+  color: var(--primary-text);
+  gap: 6px;
+}
+.intake-when svg {
+  width: 14px;
+  height: 14px;
+}
+.intake-adjust {
+  width: 100%;
+  margin: 4px 0 9px;
+}
+.intake-auto {
+  margin: 13px 0 6px;
+  gap: 7px;
+}
+.intake-auto small {
+  margin-left: auto;
+}
+.intake-dialog .capture-more > small {
+  line-height: 1.65;
+}
+.intake-dialog .dialog-content > .pager {
+  margin-top: -12px;
+  padding: 0;
+}
+@media (max-width: 540px) {
+  .intake-actions {
+    gap: 12px;
+  }
+  .intake-actions .link {
+    font-size: 12px;
+  }
+  .intake-actions .grow {
+    display: none;
+  }
+  .intake-actions svg {
+    width: 14px;
+  }
+  .intake-auto small {
+    margin-left: 0;
+  }
+  .intake-dupes {
+    align-items: flex-start;
+    gap: 5px;
+    flex-direction: column;
+  }
+  .intake-when {
+    margin-left: 4px;
+  }
+  .intake-adjust {
+    font-size: 13px;
+  }
+}
+
+.intake-summary {
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: -8px;
+}
+.intake-summary small {
+  font-weight: 480;
+}
+.intake-preview {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 34px;
+  background: var(--soft);
+  color: var(--sub);
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.intake-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+.intake-item {
+  padding: 8px 0;
+}
+.intake-name {
+  color: var(--ink);
+  font-weight: 520;
+}
+.intake-item:last-child {
+  border-bottom: 0;
+}
+.intake-list {
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.intake-item .icon {
+  height: 30px;
+  width: 26px;
+}
+.intake-item .icon svg {
+  width: 16px;
+}
+.intake-item .intake-try {
+  padding: 4px 6px;
+  background: var(--tint);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.intake-actions .link {
+  min-height: 28px;
+}
+.intake-actions .link:first-child {
+  font-weight: 560;
+}
+.intake-item .intake-when {
+  margin-left: 54px;
+}
+.intake-dialog .upload-drop {
+  padding: 16px;
+  min-height: 186px;
+  gap: 9px;
+  border: 1.5px dashed color-mix(in srgb, var(--primary) 46%, var(--line));
+  border-radius: 13px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--tint) 45%, var(--panel));
+  width: 100%;
+  flex-direction: column;
+  white-space: normal;
+}
+.intake-dialog .upload-drop strong {
+  font-size: 15px;
+  font-weight: 550;
+}
+.intake-dialog .upload-drop strong span {
+  color: var(--primary-text);
+  font-weight: 640;
+}
+.intake-dialog .upload-drop:hover:not(:disabled) {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+.intake-dialog .upload-drop small {
+  font-weight: 430;
+}
+.intake-dialog .profile-strip {
+  gap: 8px 15px;
+}
+@media (max-width: 540px) {
+  .intake-preview {
+    width: 35px;
+    height: 29px;
+  }
+  .intake-item .intake-when {
+    margin-left: 0;
+  }
+  .intake-list {
+    padding-inline: 7px;
+  }
+  .intake-item > .row {
+    gap: 5px;
+  }
+  .intake-item .row small {
+    font-size: 11px;
+  }
+  .intake-item .icon {
+    width: 23px;
+  }
+}
+@media (max-width: 360px) {
+  .intake-item .intake-try ~ .icon {
+    width: 20px;
+  }
+  .intake-item > .row > small {
+    order: 3;
+  }
+}

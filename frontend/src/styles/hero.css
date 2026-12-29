@@ -1,0 +1,95 @@
+/* HeroUI v3 provides CSS components. Keep the field semantics, routing and state in Vue.
+   No preflight or utility scan. The app owns its document defaults. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
+@import '@heroui/styles/themes/shared/theme.css';
+@import '@heroui/styles/themes/default/variables.css' layer(theme);
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/search-field.css' layer(components);
+@import '@heroui/styles/components/kbd.css' layer(components);
+@import '@heroui/styles/components/dropdown.css' layer(components);
+@import '@heroui/styles/components/switch.css' layer(components);
+@import '@heroui/styles/components/alert-dialog.css' layer(components);
+
+:root {
+  --cursor-interactive: pointer;
+  --font-sans:
+    'Inter Variable', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'RoadLens CJK', sans-serif;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface: var(--panel);
+  --surface-foreground: var(--ink);
+  --overlay: var(--panel);
+  --overlay-foreground: var(--ink);
+  --muted: var(--sub);
+  --default: var(--soft);
+  --default-foreground: var(--text);
+  --accent: var(--primary);
+  --accent-hover: var(--primary-hover);
+  --accent-foreground: var(--panel);
+  --danger: #bf3434;
+  --danger-hover: #a12626;
+  --danger-foreground: #fff;
+  --border: var(--edge);
+  --field: var(--panel);
+  --field-foreground: var(--ink);
+  --field-placeholder: var(--faint);
+  --field-hover: var(--panel);
+  --field-focus: var(--panel);
+  --field-border: var(--edge);
+  --field-border-hover: var(--faint);
+  --field-border-focus: var(--primary);
+  --field-radius: var(--radius);
+  --field-shadow: none;
+  --border-width-field: 1px;
+  --focus: var(--primary);
+  --ring-offset-width: 2px;
+}
+
+.toggle-field {
+  --switch-control-bg: color-mix(in srgb, var(--sub) 50%, var(--panel));
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  min-height: 26px;
+}
+.toggle-field .switch__control {
+  height: 19px;
+  width: 33px;
+  border-radius: 20px;
+}
+.toggle-field .switch__thumb {
+  width: 15px;
+  height: 15px;
+  --switch-thumb-offset: 14px;
+  margin: 0 2px;
+  border-radius: 50%;
+}
+.toggle-field .switch__control input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.toggle-field:has(input:focus-visible) .switch__control {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.toggle-field[data-disabled='true'] {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .toggle-field .switch__control input {
+    opacity: 1;
+    position: static;
+  }
+  .toggle-field .switch__thumb {
+    display: none;
+  }
+}

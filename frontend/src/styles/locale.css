@@ -1,0 +1,215 @@
+.language-switch {
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius);
+  gap: 6px;
+  color: var(--sub);
+  font-weight: 520;
+  font-size: 13px;
+}
+.language-switch:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--soft);
+}
+.language-switch svg {
+  width: 17px;
+  height: 17px;
+}
+.language-switch small {
+  display: none;
+  font: inherit;
+}
+@media (max-width: 880px) {
+  .language-switch svg,
+  .language-switch span {
+    display: none;
+  }
+  .language-switch small {
+    display: inline;
+  }
+  .language-switch {
+    width: 34px;
+    padding: 0;
+  }
+}
+@media (max-width: 550px) {
+  .appbar h1 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .appbar .import {
+    min-width: 34px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .appbar:lang(en) .import span {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  .appbar .import span {
+    display: none;
+  }
+}
+
+/* English labels take more horizontal space than the Chinese controls. */
+@media (min-width: 1131px) {
+  .app:lang(en):not(.compact, .focus-view) {
+    --side: clamp(206px, 14.6vw, 228px);
+  }
+}
+.app:lang(en) .lookup-numbers small {
+  white-space: normal;
+  line-height: 1.4;
+}
+.app:lang(en) .storage-item span {
+  white-space: normal;
+}
+.trial-start .trim-label {
+  display: none;
+}
+.app:lang(en) .file-actions .button {
+  letter-spacing: -0.01em;
+}
+.app:lang(en) .result-foot {
+  gap: 6px;
+}
+@container inspector (width < 354px) {
+  .result-foot:lang(en) button:nth-child(2) span {
+    display: none;
+  }
+  .result-foot:lang(en) button:nth-child(2) {
+    min-width: 30px;
+  }
+}
+@media (max-width: 620px) {
+  .app:lang(en) .file-heading .chip {
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+  .app:lang(en) .file-actions .button {
+    padding-inline: 2px;
+  }
+  .app:lang(en) .registry .page-controls .button {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}
+@media (max-width: 396px) {
+  .app:lang(en) .trial-start .test-label:has(+ .trim-label) {
+    display: none;
+  }
+  .app:lang(en) .trial-start .trim-label {
+    display: inline;
+  }
+  .app:lang(en) .file-actions .button {
+    font-size: 11.5px;
+  }
+  .app:lang(en) .mode-switch button {
+    padding-inline: 6px;
+  }
+  .app:lang(en) .job-tools .tabs button {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 355px) {
+  .app:lang(en) .view-tools {
+    padding-inline: 4px;
+  }
+  .app:lang(en) .mode-switch button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .app:lang(en) .view-tools .icon {
+    width: 26px;
+  }
+  .app:lang(en) .registry .page-controls .button svg {
+    display: none;
+  }
+  .app:lang(en) .file-heading .row {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .app:lang(en) .file-heading h2 {
+    max-width: 100%;
+  }
+  .app:lang(en) .file-heading .chip {
+    order: -1;
+  }
+}
+
+@media (max-width: 369px) {
+  .result-foot:lang(en) button:nth-child(2) span {
+    display: none;
+  }
+  .result-foot:lang(en) button:nth-child(2) {
+    min-width: 30px;
+  }
+}
+@media (min-width: 521px) and (max-width: 640px) {
+  .app:lang(en) .file-actions .action-set {
+    gap: 2px;
+  }
+  .app:lang(en) .file-actions .action-set .button {
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .app:lang(en) .file-actions .export-action {
+    min-width: auto;
+  }
+}
+@media (min-width: 921px) and (max-width: 1060px) {
+  .app:lang(en) .mode-switch button svg {
+    display: none;
+  }
+  .app:lang(en) .mode-switch button {
+    padding-inline: 6px;
+  }
+}
+
+/* Keep the value readable at the narrowest adjustable results width. */
+@container inspector (width < 335px) {
+  [data-theme='light'] .workbench:lang(en) .score-line:has(.conf-row) {
+    column-gap: 9px;
+  }
+  [data-theme='light'] .workbench:lang(en) .score-line:has(.conf-row) :is(.char-toggle, .conf-row) {
+    gap: 4px;
+  }
+}
+
+/* Step controls stay together. The jump-back action shares the scrubber row. */
+@media (max-width: 470px) {
+  .frame-choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 4px;
+  }
+  .frame-choice label {
+    justify-content: center;
+    gap: 5px;
+  }
+  .frame-choice input[type='number'] {
+    min-width: 0;
+    max-width: 84px;
+    flex: 0 1 auto;
+  }
+  .frame-choice > input[type='range'] {
+    grid-column: 1/3;
+    margin-inline: 0;
+    width: 100%;
+    order: 0;
+  }
+  .frame-options:lang(en) label:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .frame-options:lang(en) input[type='range'] {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    margin-inline: 0;
+  }
+}

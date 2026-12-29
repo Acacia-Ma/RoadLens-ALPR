@@ -1,0 +1,93 @@
+/* Keep system colors for text and controls. Only the data drawings opt out of
+   the forced background override, otherwise bars and masks become invisible. */
+@media (forced-colors: active) {
+  [data-theme='light'] .statistics .bin[aria-pressed='true'] .column i + i,
+  [data-theme='light'] .statistics :is(.rank, .source-bar) .meter b,
+  .statistics .column i,
+  .statistics .legend::before,
+  .statistics .meter b,
+  .flow-hours .flow-hist button i,
+  .flow-hours .flow-caption small i,
+  .park-series button i {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  /* Hatching distinguishes the first series even with a monochrome palette. */
+  .statistics .column i:first-child,
+  .statistics .legend:not(.records)::before,
+  .flow-hours .flow-hist button i.zones,
+  .flow-hours .flow-caption small:last-child i {
+    background: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 4px);
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+  .park-series button i.zero {
+    background: GrayText;
+  }
+  .park-series button.hot i:not(.zero) {
+    background: Highlight;
+  }
+  [data-theme='light'] .workbench .score-line:has(.conf-row) :is(.conf-row, .char-toggle)::after {
+    display: none;
+  }
+  .peek-results i,
+  .ring,
+  .legend-list i,
+  .color-dot i,
+  .storage-bar i,
+  .storage-breakdown i {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+  .ring > div {
+    forced-color-adjust: auto;
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .mark,
+  .clip-media > i,
+  .region-photo > svg,
+  .zone-media > svg,
+  .count-media > svg,
+  .flow-preview > svg {
+    forced-color-adjust: none;
+  }
+  .mark .badge {
+    forced-color-adjust: auto;
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .mark .badge i {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .marks .mark.chosen .brackets {
+    outline: calc(2 * var(--px)) solid CanvasText;
+    outline-offset: calc(2 * var(--px));
+  }
+  .sidebar button[aria-current='page'],
+  .tabs button[aria-pressed='true'],
+  .view-toggle button[aria-pressed='true'],
+  .flow-hist button[aria-pressed='true'],
+  .bin[aria-pressed='true'],
+  .mode-switch .active,
+  .result.is-selected,
+  .thumbnail.current,
+  .metric-band button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .button:not(.button--ghost),
+  .field-search,
+  .action-prompt .alert-dialog__dialog,
+  .notice,
+  .action-popup {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  :is(button, a, input, select, textarea):focus-visible,
+  .field-search:focus-within {
+    outline: 2px dashed Highlight;
+    outline-offset: 1px;
+  }
+}

@@ -1,0 +1,336 @@
+@media (max-width: 1280px) {
+  td,
+  th {
+    padding-inline: 11px;
+  }
+  .crop {
+    width: 94px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1024px) {
+  .table-scroll :is(.plate-table, .pass-table, .stay-table) :is(th, td) {
+    padding-inline: 6px;
+  }
+  .table-scroll :is(.plate-table, .pass-table, .stay-table) :is(th, td):first-child {
+    padding-left: 13px;
+  }
+  :is(.plate-table, .pass-table) .file-cell {
+    gap: 7px;
+  }
+  .plate-table .plate-cell img,
+  .pass-table .file-cell .visit-crop {
+    width: 64px;
+    height: 28px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1130px) {
+  .review-values img {
+    width: 86px;
+  }
+}
+@media (max-width: 1040px) {
+  .review-layout {
+    grid-template-columns: 268px minmax(0, 1fr);
+  }
+  .review-list > button {
+    padding-inline: 13px;
+  }
+  .review-values {
+    flex-wrap: wrap;
+  }
+  .review-values img {
+    width: 80px;
+  }
+  .review-values label {
+    min-width: 115px;
+  }
+}
+@media (max-width: 920px) {
+  .kpis > div {
+    padding: 15px;
+  }
+  .kpis strong {
+    font-size: 25px;
+  }
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .review-list header,
+  .review-list footer {
+    width: 100%;
+  }
+  .review-list > button {
+    width: 50%;
+    padding: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .kpis .row {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .page-controls .field-search {
+    width: 100%;
+  }
+  .page-controls .grow {
+    display: none;
+  }
+  .page-controls {
+    gap: 8px;
+  }
+  .page-controls select,
+  .bar select {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .page-controls .button {
+    padding-inline: 11px;
+  }
+  .bar {
+    padding: 14px;
+  }
+  .bar .field-search {
+    width: calc(100% - 125px);
+  }
+}
+@media (max-width: 520px) {
+  .chip {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+  .review-list {
+    flex-wrap: nowrap;
+    flex-direction: column;
+    max-height: 232px;
+    overflow-y: auto;
+  }
+  .review-list > button {
+    width: 100%;
+  }
+  .review-list header,
+  .review-list footer {
+    padding: 10px 12px;
+  }
+  .review-form {
+    padding: 15px;
+  }
+  .review-values img {
+    width: 110px;
+  }
+  .review-values label:last-child {
+    flex-basis: 100%;
+  }
+  .review-form footer small {
+    width: 100%;
+  }
+  .dialog-content {
+    padding: 18px;
+    gap: 14px;
+  }
+  .dialog > header {
+    padding: 11px 14px 11px 18px;
+  }
+  .dialog-content .char-list small {
+    font-size: 9px;
+  }
+  .dialog-content .char-list {
+    gap: 2px;
+  }
+}
+@media (max-width: 370px) {
+  .dialog-content {
+    padding-inline: 12px;
+  }
+}
+/* Keep every row action in reach on narrow screens. */
+@media (max-width: 780px) {
+  .table-scroll table,
+  .table-scroll tbody,
+  .table-scroll thead {
+    display: block;
+    width: 100%;
+  }
+  .table-scroll tbody tr {
+    display: grid;
+    border-bottom: 1px solid var(--line);
+    padding: 14px;
+    align-items: center;
+    row-gap: 10px;
+    column-gap: 8px;
+  }
+  .table-scroll tr td,
+  .table-scroll tr th {
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+  .table-scroll .job-table thead tr {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .job-table th:first-child {
+    display: flex;
+  }
+  .job-table th:nth-child(n + 3),
+  .table-scroll .plate-table thead {
+    display: none;
+  }
+  .job-table tbody tr {
+    grid-template-columns: 18px minmax(0, 1fr) max-content;
+  }
+  .job-table td:first-child {
+    display: grid;
+    place-items: center;
+  }
+  .job-table td:nth-child(3) {
+    text-align: right;
+  }
+  .job-table td:nth-child(3) small {
+    text-align: right;
+    font-size: 10px;
+  }
+  .job-table td:nth-child(4) {
+    grid-column: 1/3;
+  }
+  .job-table td:nth-child(5) {
+    justify-self: end;
+    color: var(--sub);
+    font-size: 12px;
+  }
+  .job-table td:last-child {
+    grid-column: 1/-1;
+  }
+  .job-table .table-actions {
+    justify-content: space-between;
+    border-top: 1px dashed var(--line);
+    padding-top: 8px;
+  }
+  .job-table .file-cell {
+    max-width: 100%;
+    gap: 8px;
+  }
+  .file-cell small {
+    font-size: 11px;
+  }
+  .file-cell img,
+  .file-cell i {
+    width: 56px;
+    height: 38px;
+  }
+  .table-scroll .summary {
+    max-width: 100%;
+  }
+  .table-scroll .plate-table tbody tr {
+    /* Only the scores and status set column widths. The actions below
+       span a separate row so long color labels can wrap without overlap. */
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    gap: 9px;
+  }
+  .plate-table td:first-child {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
+    max-width: calc(100% - 80px);
+  }
+  .plate-table td:nth-child(2) {
+    grid-column: 1;
+  }
+  .plate-table td:nth-child(2) .color-dot {
+    font-size: 12px;
+    gap: 5px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .plate-table td:nth-child(2) i {
+    flex: none;
+  }
+  .plate-table td:nth-child(3),
+  .plate-table td:nth-child(4) {
+    font-size: 12px;
+    justify-self: end;
+  }
+  .plate-table td[data-title]:before {
+    content: attr(data-title);
+    padding-right: 5px;
+    color: var(--sub);
+  }
+  .plate-table td:nth-child(5) {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .plate-table td:nth-child(6) {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-right: 126px;
+  }
+  .plate-table td:last-child {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: end;
+  }
+  .plate-table .plate-cell {
+    max-width: 100%;
+    gap: 10px;
+  }
+  .plate-table .plate-cell strong {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .plate-table .plate-cell img {
+    width: 76px;
+    height: 32px;
+  }
+  .table-scroll .table-actions .icon {
+    border: 1px solid var(--line);
+    width: 34px;
+    height: 32px;
+  }
+  .plate-table .table-actions {
+    gap: 8px;
+  }
+  .plate-table small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .job-table .file-cell img,
+  .job-table .file-cell i {
+    display: none;
+  }
+  .table-scroll .plate-table tbody tr {
+    gap: 6px 7px;
+  }
+  .plate-table td:nth-child(2) .color-dot {
+    font-size: 11px;
+  }
+  .plate-table .table-actions {
+    gap: 5px;
+  }
+  .plate-table td:nth-child(6) {
+    margin-right: 118px;
+  }
+  .plate-table .plate-cell img {
+    width: 57px;
+  }
+  .plate-table td[data-title]:before {
+    padding-right: 3px;
+  }
+  .plate-table td[data-title] {
+    font-size: 11px;
+  }
+  .plate-table .flag {
+    margin-left: 2px;
+  }
+}

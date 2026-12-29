@@ -1,0 +1,338 @@
+.frame-transport .frame-clip {
+  padding: 6px 7px;
+  gap: 5px;
+  font:
+    500 12px 'Microsoft YaHei',
+    'RoadLens CJK',
+    sans-serif;
+  color: #edf1f5;
+  border-radius: 6px;
+}
+.frame-clip svg {
+  width: 15px;
+  height: 15px;
+}
+.frame-transport .frame-clip:hover:not(:disabled) {
+  color: #adc5ff;
+  background: #333c49;
+}
+@container (max-width:670px) {
+  .viewer .transport {
+    flex-wrap: wrap;
+    gap: 5px 10px;
+  }
+  .frame-transport {
+    width: 100%;
+    justify-content: center;
+  }
+  .frame-transport select {
+    margin-left: auto;
+  }
+}
+@container (max-width:380px) {
+  .frame-transport .frame-take span,
+  .frame-transport .frame-clip span {
+    display: none;
+  }
+  .frame-transport select {
+    padding-inline: 3px;
+    margin-right: 2px;
+  }
+  .frame-transport .icon {
+    width: 25px;
+  }
+}
+.dialog.clip-dialog {
+  width: min(96vw, 1120px);
+  max-height: 94dvh;
+}
+.clip-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 31%);
+  gap: 20px;
+}
+.clip-head {
+  justify-content: space-between;
+}
+.clip-head strong {
+  font-size: 14px;
+  min-width: 0;
+}
+.clip-head small {
+  flex-shrink: 0;
+}
+.clip-left,
+.clip-options {
+  min-width: 0;
+}
+.clip-player {
+  background: #10161e;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #fff;
+}
+.clip-media {
+  position: relative;
+  margin: auto;
+  user-select: none;
+  overflow: hidden;
+}
+.clip-media.painting {
+  touch-action: none;
+  cursor: crosshair;
+}
+.clip-media .mark {
+  pointer-events: none;
+}
+.clip-media video,
+.clip-media > svg,
+.clip-cover {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.clip-cover {
+  display: grid;
+  place-content: center;
+  font-size: 13px;
+  background: #10161e;
+  padding: 10px;
+}
+.clip-media > i {
+  pointer-events: none;
+  position: absolute;
+  outline: 1px dashed #ff8745;
+  background: #161616;
+}
+.clip-controls {
+  padding: 10px 16px;
+}
+.clip-controls > .row {
+  gap: 5px;
+  font-size: 12px;
+}
+.clip-controls .icon {
+  height: 31px;
+  width: 31px;
+  color: #e7edf7;
+}
+.clip-controls .icon:hover:not(:disabled) {
+  background: #293446;
+  color: white;
+}
+.clip-now {
+  padding-left: 6px;
+}
+.clip-now.outside {
+  color: #ffbd78;
+}
+.clip-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  margin-bottom: 6px;
+}
+.clip-track input[type='range'] {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.clip-track input[type='range']::-webkit-slider-runnable-track {
+  height: 14px;
+  background: transparent;
+}
+.clip-track input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 14px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #1f2b4388;
+}
+.clip-track input[type='range']::-moz-range-track {
+  background: transparent;
+}
+.clip-rail {
+  position: absolute;
+  inset: 5px 6px;
+  background: #434d5c;
+  border-radius: 4px;
+}
+.clip-rail span,
+.clip-rail i {
+  position: absolute;
+  background: var(--primary);
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  min-width: 2px;
+}
+.clip-rail i {
+  background: #fff9;
+  top: -2px;
+  bottom: -2px;
+}
+.clip-hint {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.clip-hint .link {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.clip-hint .link svg,
+.clip-options .link svg,
+.clip-manual svg {
+  width: 15px;
+  height: 15px;
+}
+.clip-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.clip-options .row {
+  gap: 7px;
+}
+.clip-options h2 {
+  font-size: 15px;
+}
+.clip-options .link {
+  font-size: 12px;
+}
+.clip-options h2 svg {
+  color: var(--primary);
+}
+.clip-options small {
+  line-height: 1.6;
+}
+.clip-options > .button--primary {
+  margin-top: auto;
+}
+.clip-bounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.clip-bounds label {
+  font-size: 12px;
+  color: var(--sub);
+}
+.clip-bounds input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  height: 39px;
+  font: 500 15px var(--mono);
+}
+.clip-bounds .button {
+  min-height: 31px;
+  height: 32px;
+  font-size: 12px;
+  padding: 0 6px;
+  gap: 7px;
+}
+.clip-bounds kbd {
+  font-size: 11px;
+}
+.clip-length {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.clip-length strong {
+  color: var(--primary-text);
+  font-variant-numeric: tabular-nums;
+}
+.clip-output {
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--soft);
+}
+.clip-output button {
+  flex: 1;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--sub);
+  padding: 8px 4px;
+  border-radius: 7px;
+}
+.clip-output svg {
+  width: 16px;
+  height: 16px;
+}
+.clip-output button[aria-pressed='true'] {
+  color: var(--primary-text);
+  background: var(--panel);
+  box-shadow: 0 1px 3px #0001;
+}
+.clip-manual {
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: -6px;
+}
+.clip-foot {
+  text-align: center;
+  margin-top: -7px;
+}
+@media (max-width: 865px) {
+  .clip-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .clip-options {
+    gap: 11px;
+    padding: 14px;
+  }
+  .clip-media {
+    max-width: 580px;
+  }
+}
+@media (max-width: 540px) {
+  .clip-dialog .dialog-content {
+    padding: 12px;
+    gap: 12px;
+  }
+  .clip-controls {
+    padding: 6px 9px;
+  }
+  .clip-controls > .row {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .clip-controls .icon {
+    height: 26px;
+    width: 26px;
+  }
+  .clip-head strong {
+    font-size: 13px;
+  }
+  .clip-head small {
+    font-size: 11px;
+  }
+  .clip-hint {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .clip-clock {
+    display: none;
+  }
+  .clip-head small {
+    display: none;
+  }
+  .clip-bounds kbd {
+    display: none;
+  }
+}

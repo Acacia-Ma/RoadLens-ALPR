@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022","DOM","DOM.Iterable"],
+    "moduleResolution":"Bundler",
+    "resolveJsonModule":true,
+    "types":["vite/client"],
+    "strict":true,
+    "isolatedModules":true,
+    "allowImportingTsExtensions":true,
+    "skipLibCheck":true,
+    "noEmit":true,
+    "noUnusedLocals":true,
+    "noUnusedParameters":true
+  },
+  "include":["src/**/*.ts","src/**/*.vue"]
+}

@@ -1,0 +1,27 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.toml text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+backend/requirements*.txt text eol=lf
+LICENSE text eol=lf
+docs/licenses/*.txt -text
+*.py text eol=lf
+backend/plate_recognition/*.py -text
+tools/source-files.txt text eol=lf
+*.ts text eol=lf
+*.vue text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+*.pt binary
+*.pth binary
+*.ttf binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.mp4 binary

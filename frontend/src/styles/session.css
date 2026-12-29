@@ -1,0 +1,258 @@
+.dialog.session-dialog {
+  width: min(96%, 1130px);
+  max-height: 94dvh;
+}
+.run-progress > .row,
+.run-title,
+.run-form > .row,
+.run-meta {
+  justify-content: space-between;
+}
+.run-progress > .row {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.run-meter {
+  margin-top: 10px;
+  display: flex;
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.run-meter span {
+  background: var(--primary);
+}
+.run-meter i {
+  background: #efbe6b;
+}
+.run-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 35%);
+  gap: 21px;
+  margin: 3px 0;
+}
+.run-layout > div {
+  min-width: 0;
+}
+.run-title {
+  height: 34px;
+  margin-bottom: 9px;
+  gap: 10px;
+}
+.run-title b {
+  min-width: 0;
+  font-size: 14px;
+  margin-right: auto;
+}
+.run-title small {
+  flex-shrink: 0;
+}
+.run-scene {
+  background: #13181f;
+  padding: 0;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.run-scene > div {
+  position: relative;
+  width: 100%;
+  max-width: var(--scene-width);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.run-picture,
+.run-picture img,
+.run-picture svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+}
+.run-meta {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.run-variants {
+  margin-top: 12px;
+}
+.run-variants .row {
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+.run-variants button {
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: var(--soft);
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+.run-variants button.current {
+  background: var(--tint);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+.run-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.run-crop {
+  display: grid;
+  place-items: center;
+  min-height: 95px;
+  background: var(--soft);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.run-crop img {
+  height: 95px;
+  width: 100%;
+  object-fit: contain;
+}
+.run-scores {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.run-scores span {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 4px 1px;
+  color: var(--text);
+}
+.run-scores b {
+  font-size: 15px;
+}
+.run-scores small {
+  font-size: 10px;
+}
+.run-scores .weak,
+.run-scores .weak small {
+  background: var(--cream);
+  color: var(--warning);
+}
+.run-number input {
+  font-family: inherit;
+  font-weight: 650 !important;
+  font-size: 19px !important;
+  letter-spacing: 1px;
+  flex: 1;
+  min-width: 0;
+  height: 45px !important;
+}
+.run-match {
+  color: var(--success);
+  overflow-wrap: anywhere;
+}
+.run-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: auto;
+}
+.run-actions .button {
+  padding: 0 10px;
+  gap: 5px;
+  height: 38px;
+  font-size: 13px;
+}
+.run-actions .button--primary {
+  flex: 1;
+}
+.run-actions svg {
+  width: 16px;
+}
+.run-form > .caution {
+  font-size: 12px;
+}
+.run-over.empty {
+  min-height: 320px;
+}
+.run-over.empty svg {
+  color: var(--success);
+}
+.run-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  flex-wrap: wrap;
+}
+.run-footer .link {
+  color: var(--text);
+  font-size: 13px;
+}
+.run-message {
+  color: var(--success);
+  margin-right: auto;
+}
+@media (max-width: 860px) {
+  .run-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .run-scene > div {
+    max-width: min(var(--scene-width), 420px);
+  }
+  .run-form {
+    gap: 9px;
+  }
+  .run-crop {
+    min-height: 67px;
+  }
+  .run-crop img {
+    height: 70px;
+  }
+  .run-footer small:last-child {
+    display: none;
+  }
+}
+@media (max-width: 590px) {
+  .session-dialog .dialog-content {
+    padding: 12px;
+    gap: 9px;
+  }
+  .run-form {
+    gap: 8px;
+    padding: 12px;
+  }
+  .run-layout {
+    gap: 12px;
+    margin-top: 0;
+  }
+  .run-title {
+    margin-bottom: 4px;
+  }
+  .run-title b {
+    font-size: 13px;
+  }
+  .run-meta {
+    font-size: 11px;
+  }
+  .run-actions .button {
+    height: 35px;
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .run-scores small {
+    font-size: 9px;
+  }
+  .run-footer {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 370px) {
+  .run-actions .button svg {
+    display: none;
+  }
+  .run-scores {
+    gap: 2px;
+  }
+}

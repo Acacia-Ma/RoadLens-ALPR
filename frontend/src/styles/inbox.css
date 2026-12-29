@@ -1,0 +1,327 @@
+.inbox-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.inbox-page > .card,
+.inbox-name,
+.inbox-recent,
+.inbox-page .card,
+.inbox-entry > div {
+  min-width: 0;
+}
+.inbox-config {
+  padding: 22px 24px;
+}
+.inbox-title {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.inbox-ico,
+.inbox-metrics i {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--primary);
+}
+.inbox-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.inbox-name {
+  line-height: 1.7;
+}
+.inbox-name h2 {
+  gap: 8px;
+}
+.inbox-name .tag {
+  font-weight: 550;
+}
+.inbox-root {
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: var(--paper);
+  font-size: 13px;
+  margin: 17px 0;
+  color: var(--sub);
+}
+.inbox-root svg,
+.inbox-page .link svg {
+  height: 16px;
+  width: 16px;
+  flex-shrink: 0;
+}
+.inbox-root span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  flex: 1;
+}
+.inbox-sub {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.inbox-sub .link {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.inbox-sub .link b {
+  color: var(--sub);
+  font-size: 12px;
+  padding: 1px 6px;
+  background: var(--soft);
+  border-radius: 5px;
+}
+.inbox-sub .expanded {
+  transform: rotate(180deg);
+}
+.inbox-badges {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.inbox-badges span {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--soft);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.inbox-form {
+  display: grid;
+  gap: 13px;
+  margin-top: 15px;
+}
+.inbox-form .link {
+  justify-self: start;
+  font-size: 13px;
+}
+.inbox-rule {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(100px, 0.52fr) 38px;
+  gap: 14px;
+  align-items: end;
+}
+.inbox-rule label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.inbox-rule input,
+.inbox-rule select {
+  height: 38px;
+  min-width: 0;
+  font-size: 13px;
+  width: 100%;
+  color: var(--text);
+}
+.inbox-options {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 15px 22px;
+  flex-wrap: wrap;
+}
+.inbox-options label {
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.inbox-options input[type='range'] {
+  width: 120px;
+}
+.inbox-options b {
+  font-size: 12px;
+  color: var(--primary-text);
+  min-width: 34px;
+}
+.inbox-save small {
+  margin-right: auto;
+}
+.inbox-metrics .card {
+  padding: 16px 20px;
+  gap: 14px;
+}
+.inbox-metrics i {
+  width: 22px;
+  height: 24px;
+  background: none;
+  color: var(--sub);
+}
+.inbox-metrics i svg {
+  width: 18px;
+  height: 18px;
+}
+.inbox-metrics .red {
+  color: var(--red);
+}
+.inbox-metrics .green {
+  color: var(--success);
+}
+.inbox-metrics span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.inbox-metrics strong {
+  font-size: 22px;
+  line-height: 1.3;
+  display: block;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.inbox-entry {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 105px minmax(135px, 27%) 100px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.inbox-entry .ellipsis {
+  display: block;
+}
+.inbox-entry .tag {
+  justify-self: start;
+}
+.inbox-entry .link {
+  justify-self: end;
+  font-size: 13px;
+}
+.inbox-entry b {
+  font-weight: 580;
+}
+.inbox-entry small {
+  margin-top: 3px;
+}
+.inbox-none.empty {
+  min-height: 200px;
+  padding: 22px;
+}
+@media (max-width: 840px) {
+  .inbox-save {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .inbox-save small {
+    flex: 1 1 100%;
+  }
+  .inbox-metrics .card {
+    padding: 12px;
+    gap: 8px;
+  }
+  .inbox-metrics i {
+    width: 33px;
+    height: 33px;
+  }
+  .inbox-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .inbox-entry .tag {
+    justify-self: end;
+  }
+  .inbox-config {
+    padding: 17px;
+  }
+}
+@media (max-width: 670px) {
+  .inbox-page {
+    gap: 14px;
+  }
+  .inbox-title .grow {
+    display: none;
+  }
+  .inbox-title .button {
+    flex: 1;
+  }
+  .inbox-name {
+    flex: 1 1 calc(100% - 60px);
+  }
+  .inbox-title {
+    gap: 9px;
+  }
+  .inbox-ico {
+    width: 41px;
+    height: 41px;
+  }
+  .inbox-root {
+    padding: 9px 11px;
+  }
+  .inbox-root .mono {
+    font-size: 11px;
+  }
+  .inbox-root > svg {
+    display: none;
+  }
+  .inbox-root .link {
+    font-size: 12px;
+  }
+  .inbox-rule {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 7px 9px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .inbox-rule label:first-child {
+    grid-column: 1;
+  }
+  .inbox-rule label:nth-child(2),
+  .inbox-rule label:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .inbox-rule .icon {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .inbox-metrics .card {
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .inbox-metrics strong {
+    font-size: 19px;
+  }
+  .inbox-config {
+    padding: 15px;
+  }
+  .inbox-entry {
+    padding: 12px 14px;
+  }
+  .inbox-entry .link {
+    font-size: 12px;
+  }
+  .inbox-recent .bar h2 {
+    width: 100%;
+  }
+  .inbox-recent .bar .field-search {
+    width: auto;
+    min-width: 120px;
+    flex: 1;
+  }
+  .inbox-recent .bar {
+    padding: 14px;
+    gap: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .inbox-metrics .card {
+    gap: 6px;
+    padding: 8px;
+  }
+  .inbox-options input[type='range'] {
+    width: 90px;
+  }
+  .inbox-title .button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
