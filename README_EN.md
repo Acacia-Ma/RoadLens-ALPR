@@ -1,11 +1,13 @@
 # RoadLens-ALPR
 
+<img align="right" src="frontend/public/mark.svg" alt="" width="56" height="56">
+
 [![Latest stable release](https://img.shields.io/github/v/release/Acacia-Ma/RoadLens-ALPR?label=release&labelColor=152937&color=087F72)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
 [![Total GitHub release asset downloads](https://img.shields.io/github/downloads/Acacia-Ma/RoadLens-ALPR/total?label=downloads&labelColor=152937&color=2563A6)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases)
 [![License AGPL-3.0-only](https://img.shields.io/github/license/Acacia-Ma/RoadLens-ALPR?label=license&labelColor=152937&color=53667A)](LICENSE)
 [![Python 3.11 to 3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-336995?logo=python&logoColor=white&labelColor=152937)](#quick-start)
 
-[简体中文](README.md) · **English**　｜　[Quick start](#quick-start) · [Screenshots](docs/screenshots.md) · [Models](#models) · [Troubleshooting](#troubleshooting) · [License](#license)
+[简体中文](README.md) · **English**　｜　[Quick start](#quick-start) · [Features](#features) · [Screenshots](docs/screenshots.md) · [Models](#models) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 RoadLens-ALPR uses YOLO26s and OCR to read **Chinese license plates** in images, videos and live camera feeds. Processing runs on your computer. Review each character against the original image, count traffic by site and export offline reports with plate crops.
 
@@ -49,23 +51,6 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
 
 **Using an existing workspace**　Stop the service using that directory first. Open your data folder with `-DataDir` or [restore a backup](#storage-and-backup) to a new directory.
 
-## Language
-
-Select **English** or **中文** in the top bar. The compact control shows **EN** or **中**. Switching keeps the current job, selected plate, filters, zoom and theme. The first visit uses English when English is the browser’s primary language. Other browsers start in Simplified Chinese. Your choice is saved for this browser and local address. With site storage disabled, the selection lasts until you reload.
-
-```powershell
-.\RoadLens-ALPR.cmd -Lang en
-.\RoadLens-ALPR.cmd -Lang zh
-```
-
-Choose either command to set the launcher language and the page it opens. If the service is already running on its default port, open the [English workspace](http://127.0.0.1:5026/?lang=en) or [Chinese workspace](http://127.0.0.1:5026/?lang=zh). The page consumes the language parameter once. You can switch again from the top bar. With `-NoBrowser`, existing tabs keep their language.
-
-For the full option list and examples, run `.\RoadLens-ALPR.cmd -Help -Lang en`. It works with a supported Python installation before any packages are installed. It exits without setting up the environment or starting a service.
-
-- The interface, help, validation messages, registry template, CSV headings and HTML reports follow the selected language.
-- In either language, press `Ctrl+K`, type `Plate archive` or `车牌档案` and press Enter. To open the appearance panel, search for `Appearance` or `外观设置`.
-- Plate text, user filenames, site and zone names, notes and saved reviews retain their original spelling. JSON, OCR training labels and backups keep their stored values for compatibility. Changing languages leaves the recognition model and its character set unchanged.
-
 <details>
 <summary><strong>First-run setup, mirrors and offline installation</strong></summary>
 
@@ -95,6 +80,45 @@ Run the commands individually from the project root. Stop a running workspace be
 Use `-NoBrowser` to start the service without opening a tab. The stop command verifies the workspace, port and service identity before sending a request.
 
 </details>
+
+## Features
+
+Select a page name to see its screenshot. In the app, press `Ctrl+K` and type the page name in English or Chinese to open it.
+
+[Import and manage jobs](#create-and-manage-jobs) · [Compare settings](#test-settings-and-select-a-video-range) · [Traffic and clips](#traffic-analysis-and-clips) · [Review and access](#review-and-access-records) · [Statistics and exports](#statistics-and-exports) · [Storage and backup](#storage-and-backup)
+
+| Page | What you can do |
+| --- | --- |
+| [Workbench](rendering/en/workbench.png) | Drop files or paste a screenshot. Zoom in on a plate, check character scores, compare the original and redacted views, or rerun recognition. |
+| [Live camera](rendering/en/camera.png) | Switch cameras, freeze a frame, set the site and direction, and save snapshots manually or when a new number appears. |
+| [Jobs](rendering/en/queue.png) | Switch between list and grid views, filter jobs, reorder the queue, edit access details in bulk and export labeled datasets. |
+| [Auto import](rendering/en/inbox.png) | Watch local folders, assign a site and direction to each one, and check which files were imported, skipped or failed. |
+| [Batch comparison](rendering/en/benchmark.png) | Compare settings across images, check missed or conflicting readings, export results and rerun selected images. |
+| [Plate archive](rendering/en/library.png) | Filter by number, filename, source, plate color or review status. Open the original frame or export the matching records. |
+| [Plate search](rendering/en/lookup.png) | Search by suffix, full number or wildcard. Check one-character differences and follow sightings across sites and times. |
+| [Review](rendering/en/review.png) | Prioritize uncertain readings. Confirm, correct, ignore or restore them while keeping model output, notes and edit history. |
+| [Vehicle registry](rendering/en/registry.png) | Manage residents, visitors and watchlists, set expiry dates and check for conflicts before importing a CSV file. |
+| [Access log](rendering/en/passages.png) | Match entries and exits, check dwell times and past occupancy, and review overstays, conflicts and watchlist alerts. |
+| [Traffic analysis](rendering/en/flow.png) | Compare crossings, zone visits and time periods across videos. Filter events, trim clips and export offline reports. |
+| [Statistics](rendering/en/stats.png) | Explore daily trends, frequent plates, colors, sources and review rates. Open or export records for the same period. |
+| [Storage & backup](rendering/en/storage.png) | Check media usage and file integrity, back up a workspace, and restore or permanently delete jobs in the trash. |
+
+## Language
+
+Select **English** or **中文** in the top bar. The compact control shows **EN** or **中**. Switching keeps the current job, selected plate, filters, zoom and theme. The first visit uses English when English is the browser’s primary language. Other browsers start in Simplified Chinese. Your choice is saved for this browser and local address. With site storage disabled, the selection lasts until you reload.
+
+```powershell
+.\RoadLens-ALPR.cmd -Lang en
+.\RoadLens-ALPR.cmd -Lang zh
+```
+
+Choose either command to set the launcher language and the page it opens. If the service is already running on its default port, open the [English workspace](http://127.0.0.1:5026/?lang=en) or [Chinese workspace](http://127.0.0.1:5026/?lang=zh). The page consumes the language parameter once. You can switch again from the top bar. With `-NoBrowser`, existing tabs keep their language.
+
+For the full option list and examples, run `.\RoadLens-ALPR.cmd -Help -Lang en`. It works with a supported Python installation before any packages are installed. It exits without setting up the environment or starting a service.
+
+- The interface, help, validation messages, registry template, CSV headings and HTML reports follow the selected language.
+- In either language, press `Ctrl+K`, type `Plate archive` or `车牌档案` and press Enter. To open the appearance panel, search for `Appearance` or `外观设置`.
+- Plate text, user filenames, site and zone names, notes and saved reviews retain their original spelling. JSON, OCR training labels and backups keep their stored values for compatibility. Changing languages leaves the recognition model and its character set unchanged.
 
 ## Create and manage jobs
 
@@ -207,16 +231,7 @@ To move the entire workspace, pause auto import, stop the service and copy the f
 
 ## Models
 
-The [YOLO26s detector](backend/model/yolo26s-plate-detect.pt) and [OCR weights](backend/model/plate_rec_color.pth) match the files from [we0091234/yolo26-plate at commit 72fdaaf](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights) byte for byte. The [four OCR modules](backend/plate_recognition) are adapted. See [NOTICE.md](NOTICE.md) for details. RoadLens-ALPR checks both local weights before loading them. A missing or incorrect file stops model loading.
-
-| File | Role | SHA-256 |
-| --- | --- | --- |
-| `yolo26s-plate-detect.pt` | Plate detector, four keypoints and single/double row classification | `edb14a054b36d3edc6dfc06f4a9f7fe78912b28504bfb5dd261576886c3aeb0f` |
-| `plate_rec_color.pth` | Number recognition and color classification after rectification | `786833c12c05aaaabf62db4e1acc94a83f72891c79ad22c1809389b26d802187` |
-
-### Bundled fonts
-
-[Inter and IBM Plex Mono](frontend/src/fonts) provide UI text and digits. [Noto Sans SC](backend/fonts/NotoSansSC.ttf) supplies labels on exported images and videos, and covers Chinese characters when system fonts are missing. All three ship with the source and their [OFL notices](NOTICE.md). The interface loads fonts locally.
+The YOLO26s detector and plate OCR model come from [we0091234/yolo26-plate](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5). Both models and all required fonts are included. [Model checksums and fonts](NOTICE.md#models-and-fonts)
 
 ## Input limits
 
@@ -243,3 +258,14 @@ The integrated [RoadLens-ALPR application](https://github.com/Acacia-Ma/RoadLens
 - Local use does not require publishing private edits on GitHub. When distributing a modified version, retain applicable notices, identify and date changes, and provide the covered work as a whole and its Corresponding Source under the AGPL.
 - If your modified version supports remote interaction over a network, prominently offer those users free access to its Corresponding Source. Press `?` in the workbench and choose **Download source** to get the files listed for the local installation. Operators must keep these files in sync with what is running.
 - Earlier grants under the [MIT license](docs/licenses/yolov5-mit.txt) remain valid. For [yolo26-plate](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5), [Ultralytics](https://www.ultralytics.com/license), model provenance, fonts and other third-party terms, see [NOTICE.md](NOTICE.md) and [docs/licenses](docs/licenses). Verify permission to use the data and media separately.
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/#Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left&theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left" alt="Star History Chart" width="680">
+    </picture>
+  </a>
+</p>

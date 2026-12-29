@@ -1,11 +1,13 @@
 # RoadLens-ALPR
 
+<img align="right" src="frontend/public/mark.svg" alt="" width="56" height="56">
+
 [![最新正式版](https://img.shields.io/github/v/release/Acacia-Ma/RoadLens-ALPR?label=release&labelColor=152937&color=087F72)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
 [![GitHub Release 附件累计下载量](https://img.shields.io/github/downloads/Acacia-Ma/RoadLens-ALPR/total?label=downloads&labelColor=152937&color=2563A6)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases)
 [![许可证 AGPL-3.0-only](https://img.shields.io/github/license/Acacia-Ma/RoadLens-ALPR?label=license&labelColor=152937&color=53667A)](LICENSE)
 [![支持 Python 3.11 至 3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-336995?logo=python&logoColor=white&labelColor=152937)](#快速启动)
 
-**简体中文** · [English](README_EN.md)　｜　[快速启动](#快速启动) · [界面图集](docs/screenshots.md) · [模型来源](#模型来源) · [常见问题](#常见问题) · [许可](#许可)
+**简体中文** · [English](README_EN.md)　｜　[快速启动](#快速启动) · [功能总览](#功能总览) · [界面图集](docs/screenshots.md) · [模型来源](#模型来源) · [常见问题](#常见问题) · [许可](#许可)
 
 RoadLens-ALPR 使用 YOLO26s 和 OCR 在本机识别图片、视频和实时相机画面中的**中国车牌**。你可以对照原图逐字复核号码，按点位统计车流，导出带车牌裁图的离线报告。
 
@@ -49,23 +51,6 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
 
 **使用已有工作区**　先停止正在使用该目录的服务，再用 `-DataDir` 指向数据目录，或按[恢复备份](docs/operations.md#迁移与备份)将数据恢复到新目录。
 
-## 切换语言
-
-点击顶栏的 **English** 或 **中文**，窄屏显示 **EN** 或 **中**。切换无需刷新，当前任务、已选车牌、筛选条件、缩放和配色会保留。首次打开时，浏览器首选语言为英语会显示英文，其他情况显示简体中文。手动选择会按浏览器和本机地址保存。浏览器禁用站点存储时，偏好仅在当前页面有效。
-
-```powershell
-.\RoadLens-ALPR.cmd -Lang zh
-.\RoadLens-ALPR.cmd -Lang en
-```
-
-两条命令任选其一，可同时指定启动提示和打开页面的语言。服务已运行时也可打开[中文版](http://127.0.0.1:5026/?lang=zh)或[英文版](http://127.0.0.1:5026/?lang=en)。页面会读取一次语言参数，之后可随时从顶栏改回。使用 `-NoBrowser` 时，现有浏览器标签页不会被更改。
-
-在 PowerShell 中运行 `.\RoadLens-ALPR.cmd -Help -Lang zh` 可查看中文参数说明和示例。此命令只需支持的 Python，不安装依赖，也不会启动服务。
-
-- 菜单、帮助、快捷键、表单校验、识别提示、名单模板、CSV 表头和 HTML 报告跟随界面语言。
-- 在任一语言下按 `Ctrl+K`，输入「车牌档案」或 `Plate archive`，按回车进入同一页面。也可以输入「外观设置」或 `Appearance` 打开外观面板。
-- 车牌号码、用户文件名、点位、区域名、备注和复核历史保持原文。JSON、OCR 训练标签及备份保留原始数据，便于脚本和旧工作区继续使用。语言选择不会更换车牌识别模型或字符表。
-
 <details>
 <summary><strong>首次安装、自动换源和离线依赖</strong></summary>
 
@@ -102,6 +87,45 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
 停止入口会核对工作区路径、端口和本次启动的服务标识。排队中、识别中、有导出任务或尚未取走的下载包时会提示原因并保留服务。请先在工作台完成处理，再次执行停止。停止服务会暂停自动收件，下次启动沿用已有开关。若旧服务无法验证身份，请从原启动窗口关闭。
 
 </details>
+
+## 功能总览
+
+点击页面名称查看对应截图。在工作台按 `Ctrl+K`，输入中英文页面名称即可跳转。
+
+[导入与任务](#新建与管理任务) · [试算与选段](#识别试算与任务调度) · [车流与剪辑](#车流分析和事件剪辑) · [复核与通行](#复核与通行记录) · [统计与导出](#数据统计与导出) · [数据与备份](#输入与数据管理)
+
+| 页面 | 可完成的操作 |
+| --- | --- |
+| [识别工作台](rendering/workbench.png) | 调整结果栏宽度、收起素材栏、拖放文件、粘贴截图，查看原图、标注、遮挡及字符分数，放大、平移、全屏、复核与重新识别 |
+| [实时相机](rendering/camera.png) | 浏览器授权后在本机连续识别，可切换设备、定格核对、设置点位与方向、保存快照、自动保存新号码 |
+| [任务中心](rendering/queue.png) | 切换列表与网格、排序、筛选、管理队列，批量设置通行信息、下载数据集和移入回收站 |
+| [自动收件](rendering/inbox.png) | 监看指定的本机收件目录，分配点位和方向，查看重复、失败和已收取的文件 |
+| [批量试算](rendering/benchmark.png) | 对照标准与当前方案、筛查未检出和有差异的图片，下载汇总或明细，选中后按新方案重新识别 |
+| [车牌档案](rendering/library.png) | 按车牌、文件、来源、颜色和复核状态检索记录，回到原画面，导出筛选结果 |
+| [以牌查车](rendering/lookup.png) | 输入尾号、完整号码或通配符，查找相差一位的候选，按点位和时间查看原始画面与同号记录 |
+| [复核中心](rendering/review.png) | 按条件连续复核、优先核对存疑项，保留模型读数、修订历史和备注，确认、修正、忽略或恢复 |
+| [车辆名单](rendering/registry.png) | 新增或编辑常驻、访客、关注和其他车辆，设置有效期，导入 CSV 前预览冲突 |
+| [通行记录](rendering/passages.png) | 核对进出配对与停留时长，查看当前与历史在场估计、超时和冲突，处理关注提醒 |
+| [车流分析](rendering/flow.png) | 跨视频计算过线、区域停留和时段分布，按条件筛选事件，剪辑、批量打包或导出离线报告 |
+| [数据统计](rendering/stats.png) | 按天查看识别趋势、号码、颜色、来源和复核比例，导出并查看同一时段的匹配档案 |
+| [存储与备份](rendering/storage.png) | 检查媒体占用和文件异常，创建工作区备份，恢复或永久删除回收站中的任务 |
+
+## 切换语言
+
+点击顶栏的 **English** 或 **中文**，窄屏显示 **EN** 或 **中**。切换无需刷新，当前任务、已选车牌、筛选条件、缩放和配色会保留。首次打开时，浏览器首选语言为英语会显示英文，其他情况显示简体中文。手动选择会按浏览器和本机地址保存。浏览器禁用站点存储时，偏好仅在当前页面有效。
+
+```powershell
+.\RoadLens-ALPR.cmd -Lang zh
+.\RoadLens-ALPR.cmd -Lang en
+```
+
+两条命令任选其一，可同时指定启动提示和打开页面的语言。服务已运行时也可打开[中文版](http://127.0.0.1:5026/?lang=zh)或[英文版](http://127.0.0.1:5026/?lang=en)。页面会读取一次语言参数，之后可随时从顶栏改回。使用 `-NoBrowser` 时，现有浏览器标签页不会被更改。
+
+在 PowerShell 中运行 `.\RoadLens-ALPR.cmd -Help -Lang zh` 可查看中文参数说明和示例。此命令只需支持的 Python，不安装依赖，也不会启动服务。
+
+- 菜单、帮助、快捷键、表单校验、识别提示、名单模板、CSV 表头和 HTML 报告跟随界面语言。
+- 在任一语言下按 `Ctrl+K`，输入「车牌档案」或 `Plate archive`，按回车进入同一页面。也可以输入「外观设置」或 `Appearance` 打开外观面板。
+- 车牌号码、用户文件名、点位、区域名、备注和复核历史保持原文。JSON、OCR 训练标签及备份保留原始数据，便于脚本和旧工作区继续使用。语言选择不会更换车牌识别模型或字符表。
 
 ## 新建与管理任务
 
@@ -174,43 +198,11 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
 
 ![解压后离线打开的中文复核报告，包含裁图、原读数、复核结果及备注](rendering/recognition-report.png)
 
-<details>
-<summary><strong>全部 13 个页面与使用入口</strong></summary>
-
-| 页面 | 可完成的操作 |
-| --- | --- |
-| 识别工作台 | 调整结果栏宽度、收起素材栏、拖放文件、粘贴截图，查看原图、标注、遮挡及字符分数，放大、平移、全屏、复核与重新识别 |
-| 实时相机 | 浏览器授权后在本机连续识别，可切换设备、定格核对、设置点位与方向、保存快照、自动保存新号码 |
-| 任务中心 | 切换列表与网格、排序、筛选、管理队列，批量设置通行信息、下载数据集和移入回收站 |
-| 自动收件 | 监看指定的本机收件目录，分配点位和方向，查看重复、失败和已收取的文件 |
-| 批量试算 | 对照标准与当前方案、筛查未检出和有差异的图片，下载汇总或明细，选中后按新方案重新识别 |
-| 车牌档案 | 按车牌、文件、来源、颜色和复核状态检索记录，回到原画面，导出筛选结果 |
-| 以牌查车 | 输入尾号、完整号码或通配符，查找相差一位的候选，按点位和时间查看原始画面与同号记录 |
-| 复核中心 | 按条件连续复核、优先核对存疑项，保留模型读数、修订历史和备注，确认、修正、忽略或恢复 |
-| 车辆名单 | 新增或编辑常驻、访客、关注和其他车辆，设置有效期，导入 CSV 前预览冲突 |
-| 通行记录 | 核对进出配对与停留时长，查看当前与历史在场估计、超时和冲突，处理关注提醒 |
-| 车流分析 | 跨视频计算过线、区域停留和时段分布，按条件筛选事件，剪辑、批量打包或导出离线报告 |
-| 数据统计 | 按天查看识别趋势、号码、颜色、来源和复核比例，导出并查看同一时段的匹配档案 |
-| 存储与备份 | 检查媒体占用和文件异常，创建工作区备份，恢复或永久删除回收站中的任务 |
-
-</details>
-
 [自动收件与备份](docs/operations.md) · [试算与视频选段](docs/studio.md) · [导入、查车与标注](docs/workflows.md) · [界面图集](docs/screenshots.md)
 
 ## 模型来源
 
-仓库中的 [YOLO26s 检测权重](backend/model/yolo26s-plate-detect.pt) 和 [OCR 权重](backend/model/plate_rec_color.pth) 与 [we0091234/yolo26-plate 的固定版本](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights)逐字节一致。[四个 OCR 模块](backend/plate_recognition)使用适配版本，差异和许可见 [NOTICE.md](NOTICE.md)。启动与识别只使用项目内的模型文件。
-
-| 文件 | 用途 | SHA-256 |
-| --- | --- | --- |
-| `yolo26s-plate-detect.pt` | YOLO26s 车牌定位、单层与双层分类、四角关键点 | `edb14a054b36d3edc6dfc06f4a9f7fe78912b28504bfb5dd261576886c3aeb0f` |
-| `plate_rec_color.pth` | 透视校正、双层拼接后的号码与颜色识别 | `786833c12c05aaaabf62db4e1acc94a83f72891c79ad22c1809389b26d802187` |
-
-「识别设置」中可以核查权重、设备和视频编码器。权重缺失或内容不一致时拒绝加载。替换模型前须确认其可信来源、关键点顺序、类别、字符表、预处理和检查样本。
-
-### 随附字体
-
-[Inter 和 IBM Plex Mono](frontend/src/fonts) 用于界面文字和数字。[Noto Sans SC](backend/fonts/NotoSansSC.ttf) 用于图片、视频标注，并在系统缺少中文字体时补充界面字形。三套字体随源码分发，均附带 [OFL 声明](NOTICE.md)。界面加载字体不依赖外部 CDN。
+YOLO26s 检测模型和车牌 OCR 模型来自 [we0091234/yolo26-plate](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5)。模型和字体均随项目提供，无需另行下载。[模型校验与字体说明](NOTICE.md#模型与字体)
 
 ## 输入与数据管理
 
@@ -245,3 +237,14 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
 - 本机运行无需把私人修改发布到 GitHub。分发修改版时应保留适用声明，注明修改和日期，按 AGPL 提供受其覆盖的完整作品及相应源码。
 - 若修改版支持用户通过网络远程交互，应向这些用户显著提供免费取得该版本相应源码的途径。工作台按 `?` 打开「快捷键与帮助」，选择「下载源码」即可获取当前安装目录清单内的文件。部署者须确保它们与实际运行版本相符。
 - 早期按 [MIT](docs/licenses/yolov5-mit.txt) 授予的权利保持有效。上游 [yolo26-plate](https://github.com/we0091234/yolo26-plate/tree/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5) 和推理依赖 [Ultralytics](https://www.ultralytics.com/license) 的许可、模型来源、字体及其他第三方声明见 [NOTICE.md](NOTICE.md) 和 [docs/licenses](docs/licenses)。使用数据与素材前请另行核对相关权限。
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/#Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left&theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Acacia-Ma/RoadLens-ALPR&type=date&legend=top-left" alt="Star History Chart" width="680">
+    </picture>
+  </a>
+</p>
