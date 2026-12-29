@@ -1,10 +1,20 @@
 # RoadLens-ALPR
 
-[简体中文](README.md) · **English** · [GitHub](https://github.com/Acacia-Ma/RoadLens-ALPR)　｜　[Quick start](#quick-start) · [Screenshots](docs/screenshots.md) · [Models](#models) · [Development](#development) · [Source tree](#source-tree) · [License](#license)
+[![Latest stable release](https://img.shields.io/github/v/release/Acacia-Ma/RoadLens-ALPR?label=release&labelColor=152937&color=087F72)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
+[![Total GitHub release asset downloads](https://img.shields.io/github/downloads/Acacia-Ma/RoadLens-ALPR/total?label=downloads&labelColor=152937&color=2563A6)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases)
+[![License AGPL-3.0-only](https://img.shields.io/github/license/Acacia-Ma/RoadLens-ALPR?label=license&labelColor=152937&color=53667A)](LICENSE)
+[![Python 3.11 to 3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-336995?logo=python&logoColor=white&labelColor=152937)](#quick-start)
 
-**Automatic license plate recognition for Chinese plates** · Windows · YOLO26s + OCR · v1.8.1 · [AGPL-3.0](LICENSE)
+[简体中文](README.md) · **English**　｜　[Quick start](#quick-start) · [Screenshots](docs/screenshots.md) · [Models](#models) · [Troubleshooting](#troubleshooting) · [License](#license)
 
-RoadLens-ALPR reads plates in photos, recordings and live camera frames on your computer. Select a reading to see its crop and character scores, or compare frames when a video yields conflicting readings. Search reviewed records by plate or site, count traffic and export an offline report with the original crops.
+RoadLens-ALPR uses YOLO26s and OCR to read **Chinese license plates** in images, videos and live camera feeds. Processing runs on your computer. Review each character against the original image, count traffic by site and export offline reports with plate crops.
+
+> **[Download v1.8.1 for Windows][windows]** · ZIP, 142.6 MiB · [SHA-256 checksum][checksum] · [Latest release and notes](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
+>
+> Install **64-bit Python 3.11–3.13**, extract the entire ZIP and double-click `RoadLens-ALPR.cmd`. The prebuilt interface runs without Node.js.
+
+[windows]: https://github.com/Acacia-Ma/RoadLens-ALPR/releases/download/v1.8.1/RoadLens-ALPR-v1.8.1-Windows.zip
+[checksum]: https://github.com/Acacia-Ma/RoadLens-ALPR/releases/download/v1.8.1/RoadLens-ALPR-v1.8.1-Windows.zip.sha256
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="rendering/en/workbench-dark.png">
@@ -17,12 +27,25 @@ These screenshots use isolated workspaces and demonstration metadata. The [Expre
 
 ## Quick start
 
-Clone the [GitHub repository](https://github.com/Acacia-Ma/RoadLens-ALPR) or download its source into a writable folder. On Windows, install **64-bit Python 3.11–3.13**, **Node.js 22.12+ and npm**. **Both model weights, OCR code, fonts and samples are included.** First run installs software dependencies. You do not need to download models or install fonts separately.
+1. Install [Python for Windows](https://www.python.org/downloads/windows/). Choose the **64-bit installer for 3.11, 3.12 or 3.13**. Extract the [Windows ZIP][windows] to a writable folder. Both models, the OCR code, fonts and samples are included.
+2. Double-click **`RoadLens-ALPR.cmd`** and keep the launcher window open. The first launch creates a project-local `.venv` and downloads Python dependencies, switching to mirrors if needed. Later launches reuse this environment.
+3. Your browser opens the [local workbench](http://127.0.0.1:5026/). If the default port is busy, use the address in the launcher. Open **Expressway**, select a plate, press `D` to zoom in and select **OCR score** to inspect each character. A sample enters your job list when you save it or submit a review.
+4. Finish or cancel queued and active jobs, download any pending exports, then run `.\RoadLens-ALPR.cmd -Stop`.
 
-1. Double-click **`RoadLens-ALPR.cmd`**. To open in English regardless of browser settings, run `.\RoadLens-ALPR.cmd -Lang en` from PowerShell in the project folder.
-2. Keep the launcher window open. On first run it creates a project-local `.venv`, installs Python and frontend dependencies, builds the interface and opens your browser. Failed downloads retry using mirrors. Later launches reuse the project environment. The default address is [127.0.0.1:5026](http://127.0.0.1:5026/). If that port is busy, use the address in the launcher.
-3. Open **Expressway**. Select a plate, press `D` to zoom in, then select **OCR score** to inspect individual characters. Samples only enter your job list when you save them or submit a review.
-4. Download pending exports, then run `.\RoadLens-ALPR.cmd -Stop`. Finish or cancel any active jobs and transfers first.
+If you clone the repository or choose **Code → Download ZIP** or **Source code**, install **Node.js 22.12+ and npm** as well. See the [developer guide](docs/development.md#english) for build and test instructions.
+
+<details>
+<summary><strong>Verify the Windows ZIP</strong></summary>
+
+Save the [SHA-256 checksum][checksum] and the ZIP in the same folder. Open PowerShell there and run the commands below. If you see `True`, the checksums match. If you see `False`, confirm that the versions match, download both files again and repeat the check before extracting the ZIP.
+
+```powershell
+$zip = "RoadLens-ALPR-v1.8.1-Windows.zip"
+$expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq $expected
+```
+
+</details>
 
 **Using an existing workspace**　Stop the service using that directory first. Open your data folder with `-DataDir` or [restore a backup](#storage-and-backup) to a new directory.
 
@@ -49,8 +72,8 @@ For the full option list and examples, run `.\RoadLens-ALPR.cmd -Help -Lang en`.
 - The launcher checks the project environment first, then common Anaconda, Miniconda and CPython locations, PATH and the Python launcher. Use `setup.ps1 -PythonPath` for a specific interpreter. Download caches stay in `.roadlens-cache/`.
 - On an NVIDIA system, the default installation tries CUDA 12.6 and can fall back to a standard build. PyTorch selects an available device at runtime. Explicit `-Cuda` keeps trying CUDA packages. `-Cpu` runs inference on the CPU and leaves installed GPU packages in place.
 - Python dependencies use PyPI, then the [Tsinghua mirror](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/) and Aliyun. CUDA downloads try PyTorch and the [SJTU mirror](https://mirror.sjtu.edu.cn/docs/pytorch-wheels). Frontend rebuilds use the npm registry and [npmmirror](https://npmmirror.com/). The settings apply only to installer processes. If every source fails, required downloads retry after 12 seconds with increasing delays up to 90 seconds. Press `Ctrl+C` to stop. Use `-Once` to exit after one failed round.
-- The launcher reuses the locally built interface on subsequent launches. First inference may take several seconds. Video encoding uses FFmpeg with libx264. If the system encoder is missing, the launcher tries to install imageio-ffmpeg locally and retries at the next launch. Images and the camera still work without the encoder.
-- The first launch usually needs internet access. For offline setup, prepare the frontend dependencies or compiled assets in advance and place compatible Python wheels in `wheelhouse/`. Create a fresh environment for each project.
+- The launcher reuses the interface bundled with the Windows ZIP or built locally from source. First inference may take several seconds. Video encoding uses FFmpeg with libx264. If the system encoder is missing, the launcher tries to install imageio-ffmpeg locally and retries at the next launch. Images and the camera still work without the encoder.
+- The first launch usually needs internet access. For offline setup, place compatible Python wheels in `wheelhouse/`. When running from source, also prepare the frontend dependencies or compiled assets in advance. Create a fresh environment for each project.
 
 </details>
 
@@ -204,35 +227,6 @@ The [YOLO26s detector](backend/model/yolo26s-plate-detect.pt) and [OCR weights](
 | Camera | Browser video permission, sampled frames up to 1,600 pixels wide, no microphone access |
 
 Video previews and rendered exports use constant-frame-rate H.264 MP4 without audio. Timing may differ slightly on variable-frame-rate sources. Check **Detection settings** for the actual inference device, model checks and encoder availability.
-
-## Development
-
-Regression checks cover the backend, browser workflows, CPU and CUDA inference, both languages and release contents. They run in isolated workspaces with a simulated camera. See the [verification log](docs/verification.md).
-
-The frontend uses Vue 3, TypeScript, Vite, Tailwind CSS 4 and selected [HeroUI styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/README.md). Vue manages interaction. The build uses Node.js 22.12+ and serves compiled assets and fonts locally. The development server on port 8080 proxies `/api` to port 5026. The backend uses Flask, Waitress, SQLite, PyTorch and OpenCV.
-
-Wrap new interface strings in `tr()` and add their translations to [locales/en.json](locales/en.json). The full English dictionary loads on demand. The build creates a small bilingual search index from [page and action names](frontend/src/lib/commandNames.ts). The launcher and reporting service use the same catalog. Rebuild the frontend and restart the service after a catalog change. See [language tests](frontend/tests/i18n.spec.ts) and [verification notes in Chinese](docs/verification.md).
-
-```powershell
-.\.venv\Scripts\python.exe tools\check.py
-.\.venv\Scripts\python.exe -m unittest discover -s backend -v
-Push-Location frontend
-npm.cmd ci
-npm.cmd run build
-npm.cmd test
-Pop-Location
-```
-
-Pass `--compare "D:\Models\plate-source"` to `tools\check.py` to compare the weights and OCR code. Replace the example path with the source folder containing `backend/model/` and `backend/plate_recognition/`. On Windows the Playwright suite uses Edge, a temporary workspace and simulated media. Set `$env:TEST_DEVICE = "cuda:0"` before running tests for GPU coverage.
-
-## Source tree
-
-The repository contains the current source, models, samples, tests, guides and screenshots. The local `var/` folder holds job data, original media and plate readings. Store backups outside the repository to keep these records private.
-
-To prepare a clean source copy, run `python -B tools/package.py --github` in the project root. The [packaging tool](tools/package.py) copies the listed files into `artifacts/github/RoadLens-ALPR/` and leaves any existing copy untouched. The export excludes Git history, environments, dependency caches, compiled assets and workspace data. Review the [license and third-party terms](#license) before distribution.
-
-- When adding or removing public files, review the [packaging rules](tools/package.py), run `python -B tools/package.py --refresh-sources` and review the [public inventory](tools/source-files.txt). The workbench also uses this list for source downloads. Keep private files, credentials and workspace data outside the listed files.
-- Use Git to push the complete source tree. The detector weighs about 61.16 MiB, above [GitHub's browser upload limit](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) and below its regular Git file limit. Use `git ls-files backend/model backend/fonts frontend/src/fonts` to confirm Git tracks the models and fonts.
 
 ## Troubleshooting
 

@@ -52,6 +52,7 @@ backend/tests/test_studio.py
 backend/tests/test_workflow.py
 backend/tests/test_workspace.py
 docs/demo-image.md
+docs/development.md
 docs/flow.md
 docs/interface.md
 docs/licenses/AGPL-3.0.txt

@@ -1,10 +1,20 @@
 # RoadLens-ALPR
 
-**简体中文** · [English](README_EN.md) · [GitHub](https://github.com/Acacia-Ma/RoadLens-ALPR)　｜　[快速启动](#快速启动) · [界面图集](docs/screenshots.md) · [模型来源](#模型来源) · [开发和验证](#开发和验证) · [源码目录](#源码目录) · [许可](#许可)
+[![最新正式版](https://img.shields.io/github/v/release/Acacia-Ma/RoadLens-ALPR?label=release&labelColor=152937&color=087F72)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
+[![GitHub Release 附件累计下载量](https://img.shields.io/github/downloads/Acacia-Ma/RoadLens-ALPR/total?label=downloads&labelColor=152937&color=2563A6)](https://github.com/Acacia-Ma/RoadLens-ALPR/releases)
+[![许可证 AGPL-3.0-only](https://img.shields.io/github/license/Acacia-Ma/RoadLens-ALPR?label=license&labelColor=152937&color=53667A)](LICENSE)
+[![支持 Python 3.11 至 3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-336995?logo=python&logoColor=white&labelColor=152937)](#快速启动)
 
-**中国车牌识别与通行分析**　Windows · YOLO26s + OCR · v1.8.1 · [AGPL-3.0](LICENSE)
+**简体中文** · [English](README_EN.md)　｜　[快速启动](#快速启动) · [界面图集](docs/screenshots.md) · [模型来源](#模型来源) · [常见问题](#常见问题) · [许可](#许可)
 
-RoadLens-ALPR 在本机识别图片、视频和相机画面中的车牌。点击号码就能对照原图和逐字分数，遇到多帧读数不一致时可以回看候选帧。复核后，可按车牌和点位查询通行记录，统计车流，或导出带裁图的离线报告。
+RoadLens-ALPR 使用 YOLO26s 和 OCR 在本机识别图片、视频和实时相机画面中的**中国车牌**。你可以对照原图逐字复核号码，按点位统计车流，导出带车牌裁图的离线报告。
+
+> **[下载 Windows 版 v1.8.1][windows]** · ZIP，142.6 MiB · [SHA-256 校验文件][checksum] · [最新正式版与发布说明](https://github.com/Acacia-Ma/RoadLens-ALPR/releases/latest)
+>
+> 安装 **64 位 Python 3.11 至 3.13**，完整解压后双击 `快捷启动.cmd`。界面已预先构建，无需安装 Node.js。
+
+[windows]: https://github.com/Acacia-Ma/RoadLens-ALPR/releases/download/v1.8.1/RoadLens-ALPR-v1.8.1-Windows.zip
+[checksum]: https://github.com/Acacia-Ma/RoadLens-ALPR/releases/download/v1.8.1/RoadLens-ALPR-v1.8.1-Windows.zip.sha256
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="rendering/workbench-dark.png">
@@ -17,12 +27,25 @@ RoadLens-ALPR 在本机识别图片、视频和相机画面中的车牌。点击
 
 ## 快速启动
 
-从 [GitHub](https://github.com/Acacia-Ma/RoadLens-ALPR) 克隆仓库或下载源码，放在可写目录中。在 Windows 上安装 **64 位 Python 3.11 至 3.13**、**Node.js 22.12+ 和 npm**。**仓库自带两份模型权重、OCR 代码、字体和演示素材**，无需另行下载模型或安装字库。首次运行仍需安装软件依赖。
+1. 安装 [Windows 版 Python](https://www.python.org/downloads/windows/)，选择 **3.11、3.12 或 3.13 的 64 位安装程序**。将 [Windows 正式版][windows] 完整解压到可写目录。包内含两份模型权重、OCR 代码、字体和演示素材。
+2. 双击 **`快捷启动.cmd`** 或 **`RoadLens-ALPR.cmd`**，保持启动窗口开启。首次启动会在项目内创建 `.venv` 并联网安装 Python 依赖，下载失败时自动换源重试。以后启动会复用该环境。
+3. 浏览器会自动打开[本机工作台](http://127.0.0.1:5026/)。若默认端口被占用，请使用启动窗口显示的网址。打开「城市快速路」示例，选中车牌，按 `D` 放大，点击「文字均分」查看逐字分数。点击「保存示例」或提交复核后，示例才会进入任务中心。
+4. 退出前先完成或取消排队中和运行中的任务，取走导出包，再双击 **`停止服务.cmd`** 或运行 `.\RoadLens-ALPR.cmd -Stop`。
 
-1. 双击 **`RoadLens-ALPR.cmd`** 或 **`快捷启动.cmd`**。需要指定语言时，可在 PowerShell 中运行 `.\RoadLens-ALPR.cmd -Lang zh`。
-2. 保持启动窗口开启。首次运行会在项目内创建 `.venv`，安装 Python 和前端依赖，构建界面后打开浏览器。下载失败时会自动换源重试。再次启动会复用项目环境。默认地址为[本机工作台](http://127.0.0.1:5026/)，端口被占用时以窗口显示的网址为准。
-3. 打开「城市快速路」示例，选中一块车牌，按 `D` 放大，点击「文字均分」检查逐字分数。只有点击「保存示例」或提交复核后，示例才会保存到任务中心。
-4. 结束前先取走导出包，再双击 **`停止服务.cmd`** 或运行 `.\RoadLens-ALPR.cmd -Stop`。若有运行中或排队的任务，请先完成或取消。
+通过 Git 克隆仓库或下载 **Code → Download ZIP**、**Source code** 源码包时，还需安装 **Node.js 22.12+ 和 npm**。构建和测试步骤见[开发者指南](docs/development.md)。
+
+<details>
+<summary><strong>如何校验 Windows 压缩包</strong></summary>
+
+将 [SHA-256 校验文件][checksum] 和 ZIP 下载到同一目录，在该目录打开 PowerShell，运行以下命令。结果为 `True` 即可解压。若为 `False`，请确认两个文件的版本一致，重新下载后再次校验。
+
+```powershell
+$zip = "RoadLens-ALPR-v1.8.1-Windows.zip"
+$expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1).Split(' ')[0]
+(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq $expected
+```
+
+</details>
 
 **使用已有工作区**　先停止正在使用该目录的服务，再用 `-DataDir` 指向数据目录，或按[恢复备份](docs/operations.md#迁移与备份)将数据恢复到新目录。
 
@@ -49,9 +72,9 @@ RoadLens-ALPR 在本机识别图片、视频和相机画面中的车牌。点击
 1. 启动器会依次查找项目环境、常见的 Anaconda / Miniconda 和 Python 安装位置、PATH 及 Python 启动器。也可用 `setup.ps1 -PythonPath` 指定解释器。
 2. 初次启动会在当前目录自动创建独立的 `.venv` 并安装依赖。启动器在项目内缓存下载内容，检测到 NVIDIA 设备时优先尝试 CUDA 12.6。自动模式获取不到 GPU 包时继续尝试通用版。运行时根据 PyTorch 的 CUDA 可用性选择 GPU 或 CPU。
 3. Python 包从 PyPI 开始，失败后自动切换至[清华镜像](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)和阿里云镜像。CUDA 包会在 PyTorch 官方源与[上海交大镜像](https://mirror.sjtu.edu.cn/docs/pytorch-wheels)间切换。重建前端时 npm 会尝试官方源和 [npmmirror](https://npmmirror.com/)。设置只对安装子进程有效。必需依赖的所有候选源均失败时，普通启动会等待 12 秒后继续重试，间隔逐步增至 90 秒。按 Ctrl+C 可停止，恢复网络后再次双击即可。
-4. 首次构建完成后，启动器会复用本机前端。首次推理需要加载模型，可能等待几十秒。安装完成后识别在本机执行。视频需要支持 libx264 的 FFmpeg，启动器会优先使用系统提供的版本，也会尝试安装项目内的 imageio-ffmpeg。缺少编码器时仍可使用图片和相机功能。
+4. 启动器会复用 Windows 正式版自带的界面或本机已构建的界面。首次推理需要加载模型，可能等待几十秒。安装完成后识别在本机执行。视频需要支持 libx264 的 FFmpeg，启动器会优先使用系统提供的版本，也会尝试安装项目内的 imageio-ffmpeg。缺少编码器时仍可使用图片和相机功能。
 
-首次启动通常需要网络。离线安装需提前备齐前端依赖或构建结果，并把与本机匹配的 Python wheel 文件放入 `wheelhouse/`。每个项目使用独立环境，避免复制其他项目的 `.venv`。
+首次启动通常需要网络。离线安装时，请提前把与本机匹配的 Python wheel 文件放入 `wheelhouse/`。从源码运行还需备齐前端依赖或构建结果。每个项目使用独立环境，避免复制其他项目的 `.venv`。
 
 </details>
 
@@ -206,41 +229,6 @@ RoadLens-ALPR 在本机识别图片、视频和相机画面中的车牌。点击
 - 从任务中心移入回收站后，任务退出档案与统计。可在「存储与备份」恢复或永久删除。只有永久删除才会释放关联文件和记录。Windows 仍占用媒体时，程序稍后重试清理。导入位置的原始文件始终保留。
 - 在「存储与备份」创建工作区 ZIP，双击 `恢复备份.cmd` 可校验并恢复到独立目录。**ZIP 未加密，包含原始画面、明文号码和备注。** 备份只纳入已结束的正式任务和名单。进行中任务、回收站、未保存的示例、收件目录与规则不在包内。
 - 如需完整迁移，请先暂停自动收件并停止服务，完整复制数据目录，再用 `-DataDir` 指向副本。[分步操作和备份范围](docs/operations.md#迁移与备份)
-
-## 开发和验证
-
-[本机验证记录](docs/verification.md) · [中英文词表](locales/en.json) · [语言回归测试](frontend/tests/i18n.spec.ts)
-
-回归检查覆盖前后端、CPU 与 CUDA 推理、双语界面和发布文件。测试使用隔离工作区和模拟相机。详见[验证记录](docs/verification.md)。
-
-新增界面文案时用 `tr()` 标记中文源文，在 `locales/en.json` 中补全英文。前端按需加载完整英文词表。构建时会从[导航和操作名称](frontend/src/lib/commandNames.ts)生成双语搜索索引。启动器和后端报告共用同一份词表。更新后请重建前端并重启服务。
-
-前端为 Vue 3、TypeScript 和 Vite。通过 [HeroUI 样式包](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/README.md) 和 Tailwind CSS 4 按需编译按钮、输入、搜索、开关、菜单、快捷键和确认框样式，交互由 Vue 管理。构建结果和字体保存在本机，运行中无需从外部 CDN 加载。相关许可证见 [docs/licenses](docs/licenses)。
-
-后端为 Flask、Waitress、SQLite、PyTorch 和 OpenCV。开发构建使用 Node.js 22.12+，本机验证版本为 24.16。前端开发服务器默认使用 8080 端口，`/api` 代理至 5026。
-
-```powershell
-.\.venv\Scripts\python.exe tools\check.py
-.\.venv\Scripts\python.exe -m unittest discover -s backend -v
-Push-Location frontend
-npm.cmd ci
-npm.cmd run build
-npm.cmd test
-Pop-Location
-```
-
-模型检查默认使用本项目内的权重。如果保留了来源仓库，可给 `tools\check.py` 追加 `--compare "D:\Models\plate-source"`，同时比对权重与 OCR 源码。请将示例路径替换为含 `backend/model/` 和 `backend/plate_recognition/` 的来源目录。在支持 CUDA 的环境中，可在执行 `npm.cmd test` 前设置 `$env:TEST_DEVICE = "cuda:0"`，测试后运行 `Remove-Item Env:\TEST_DEVICE` 恢复默认设置。
-
-浏览器回归在临时工作区启动独立服务。Windows 默认使用 Edge，相机测试使用模拟视频流。
-
-## 源码目录
-
-仓库只保留当前版本所需的源码、模型、样例、测试、说明和截图。`var/` 存放本机任务、原始画面和识别记录。请将备份保存在仓库外，避免分享原图和车牌信息。
-
-维护者可在项目根目录运行 `python -B tools/package.py --github`，按[文件清单](tools/package.py)导出干净的 `artifacts/github/RoadLens-ALPR/`。已有同名目录不会被覆盖。导出不包含 Git 历史、虚拟环境、依赖缓存、前端构建产物或工作区数据。分发前请核对[许可与第三方条款](#许可)。
-
-- 新增或移除公开文件时，先核对 [打包规则](tools/package.py)，再运行 `python -B tools/package.py --refresh-sources` 并审阅[公开文件清单](tools/source-files.txt)。此清单同时决定工作台源码下载的范围。不要把私有文件、口令和工作数据放在公开文件中。
-- 发布到 GitHub 时请使用 Git 推送整个源码目录。检测权重约 61.16 MiB，高于[网页上传上限](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)，低于普通 Git 的单文件上限。可用 `git ls-files backend/model backend/fonts frontend/src/fonts` 核对已加入 Git 的权重和字体。
 
 ## 常见问题
 
