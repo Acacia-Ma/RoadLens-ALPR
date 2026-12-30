@@ -27,6 +27,12 @@ RoadLens-ALPR 使用 YOLO26s 和 OCR 在本机识别图片、视频和实时相�
 
 截图来自隔离演示工作区。首屏的「城市快速路」是[内置合成素材](docs/demo-image.md)，标注框、裁图和分数来自本机模型推理。点位、时间和名单为演示数据。相机截图使用模拟视频流。
 
+## 项目演进
+
+早期的 [YOLOv5-Car-Detection-System](https://github.com/Acacia-Ma/YOLOv5-Car-Detection-System) 使用 YOLOv5 识别图片和视频中的车牌。RoadLens-ALPR 改用 YOLO26s 和 OCR，并将识别结果用于车流分析。你可以按点位统计过车数量，回看事件片段，再对照原图复核车牌号码。
+
+想比较两个项目的识别效果，可以在两边运行同一段[测试视频](https://github.com/Acacia-Ma/YOLOv5-Car-Detection-System/blob/main/material/test.mp4)。
+
 ## 快速启动
 
 1. 安装 [Windows 版 Python](https://www.python.org/downloads/windows/)，选择 **3.11、3.12 或 3.13 的 64 位安装程序**。将 [Windows 正式版][windows] 完整解压到可写目录。包内含两份模型权重、OCR 代码、字体和演示素材。
