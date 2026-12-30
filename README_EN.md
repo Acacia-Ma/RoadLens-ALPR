@@ -27,6 +27,12 @@ RoadLens-ALPR uses YOLO26s and OCR to read **Chinese license plates** in images,
 
 These screenshots use isolated workspaces and demonstration metadata. The [Expressway sample](docs/demo-image.md) is synthetic. The local models produced the boxes, readings and scores. The camera example uses a simulated video stream.
 
+## Project history
+
+The earlier [YOLOv5-Car-Detection-System](https://github.com/Acacia-Ma/YOLOv5-Car-Detection-System) used YOLOv5 to detect license plates in images and videos. RoadLens-ALPR uses YOLO26s and OCR and adds traffic analysis. You can count vehicles by location, replay event clips, and check plate numbers against the original frames.
+
+To compare recognition results, run the same [sample video](https://github.com/Acacia-Ma/YOLOv5-Car-Detection-System/blob/main/material/test.mp4) in both applications.
+
 ## Quick start
 
 1. Install [Python for Windows](https://www.python.org/downloads/windows/). Choose the **64-bit installer for 3.11, 3.12 or 3.13**. Extract the [Windows ZIP][windows] to a writable folder. Both models, the OCR code, fonts and samples are included.
